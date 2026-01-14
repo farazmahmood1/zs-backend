@@ -1,8 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { initDb } from './db';
-import userRoutes from './routes/user';
-import notesRoutes from './routes/notes';
+import adminRoutes from './routes/admin';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -11,8 +10,7 @@ app.use(cors());
 app.use(express.json());
 
 // Routes
-app.use('/api/user', userRoutes);
-app.use('/api/notes', notesRoutes);
+app.use('/api/admin', adminRoutes);
 
 // Health check
 app.get('/', (req, res) => {
